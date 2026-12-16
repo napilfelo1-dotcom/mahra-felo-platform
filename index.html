@@ -1,0 +1,2123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة مهرتي وحلمنا | تالتة ثانوي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #090d16 0%, #1e1b4b 50%, #3b0d2c 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            padding: 18px 14px 60px;
+        }
+
+        /* --- شاشة الدخول --- */
+        #login-screen {
+            max-width: 430px;
+            margin: 65px auto;
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 24px;
+            padding: 35px 25px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+        }
+
+        #login-screen h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(to left, #38bdf8, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        #login-screen p {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+        }
+
+        .login-group {
+            text-align: right;
+            margin-bottom: 15px;
+        }
+
+        .login-group label {
+            display: block;
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            margin-bottom: 6px;
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+            background: #0f172a;
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .login-input:focus { border-color: #f472b6; }
+
+        .login-btn {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(to left, #0284c7, #db2777);
+            color: white;
+            font-size: 1.08rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        #login-error {
+            color: #fb7185;
+            font-size: 0.9rem;
+            margin-top: 12px;
+            min-height: 22px;
+        }
+
+        /* --- الشاشة الرئيسية --- */
+        #app-screen {
+            display: none;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.06);
+            padding: 14px 20px;
+            border-radius: 18px;
+            margin-bottom: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            gap: 12px;
+        }
+
+        .brand-title h1 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: linear-gradient(to left, #38bdf8, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .sync-tag {
+            font-size: 0.78rem;
+            color: #94a3b8;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .user-badge {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.88rem;
+        }
+
+        .badge-filo { background: rgba(56, 189, 248, 0.2); color: #38bdf8; border: 1px solid #38bdf8; }
+        .badge-mahra { background: rgba(244, 114, 182, 0.2); color: #f472b6; border: 1px solid #f472b6; }
+
+        .logout-btn {
+            background: rgba(239, 68, 68, 0.2);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            padding: 6px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* --- شريط التبويبات الذكية --- */
+        .tabs-nav {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+            background: rgba(15, 23, 42, 0.85);
+            padding: 8px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .tabs-nav { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: 1px solid transparent;
+            color: #cbd5e1;
+            padding: 11px 10px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .tab-btn:hover { background: rgba(255, 255, 255, 0.06); }
+
+        .tab-btn.active {
+            background: linear-gradient(to left, rgba(2, 132, 199, 0.35), rgba(219, 39, 119, 0.35));
+            border-color: rgba(244, 114, 182, 0.5);
+            color: #fff;
+        }
+
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; }
+
+        /* --- بطاقة الآية التشجيعية --- */
+        .verse-card {
+            background: linear-gradient(120deg, rgba(99, 102, 241, 0.16), rgba(244, 114, 182, 0.14));
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 18px;
+            padding: 18px 22px;
+            margin-bottom: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .verse-text {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #f8fafc;
+            line-height: 1.6;
+        }
+
+        .verse-ref {
+            font-size: 0.85rem;
+            color: #f472b6;
+            margin-top: 4px;
+            display: block;
+        }
+
+        /* --- العد التنازلي --- */
+        .countdown-banner {
+            background: rgba(15, 23, 42, 0.82);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 18px;
+            padding: 16px 20px;
+            margin-bottom: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .countdown-boxes {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .cd-box {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 8px 14px;
+            text-align: center;
+            min-width: 72px;
+        }
+
+        .cd-box span {
+            display: block;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #38bdf8;
+        }
+
+        .cd-box small {
+            font-size: 0.75rem;
+            color: #94a3b8;
+        }
+
+        /* --- الهدف الأساسي لليوم --- */
+        .daily-focus-banner {
+            background: rgba(30, 41, 59, 0.85);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 18px;
+            padding: 16px 20px;
+            margin-bottom: 18px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .daily-focus-banner { grid-template-columns: 1fr; }
+        }
+
+        .focus-box {
+            background: rgba(15, 23, 42, 0.75);
+            padding: 12px 14px;
+            border-radius: 12px;
+            border-right: 3px solid #38bdf8;
+        }
+
+        .focus-box.mahra { border-right-color: #f472b6; }
+        .focus-box strong { display: block; font-size: 0.88rem; margin-bottom: 4px; }
+        .focus-box p { font-size: 0.95rem; color: #e2e8f0; }
+
+        /* --- الحالة والمزاج والنجوم --- */
+        .partner-status-card {
+            background: linear-gradient(90deg, rgba(56, 189, 248, 0.12), rgba(244, 114, 182, 0.12));
+            border: 1px solid rgba(244, 114, 182, 0.35);
+            border-radius: 18px;
+            padding: 16px 22px;
+            margin-bottom: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pulse-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 10px #10b981;
+            animation: pulse 1.5s infinite;
+        }
+
+        .pulse-dot.idle {
+            background: #64748b;
+            box-shadow: none;
+            animation: none;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); opacity: 0.7; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(0.95); opacity: 0.7; }
+        }
+
+        .status-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nudge-btn {
+            background: linear-gradient(to left, #ec4899, #8b5cf6);
+            color: #fff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        /* --- الإنجاز والنجوم والمزاج --- */
+        .progress-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin-bottom: 18px;
+        }
+
+        @media (max-width: 768px) {
+            .progress-grid { grid-template-columns: 1fr; }
+        }
+
+        .progress-card {
+            background: rgba(15, 23, 42, 0.82);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 15px 18px;
+        }
+
+        .progress-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.92rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .mood-line {
+            font-size: 0.83rem;
+            color: #cbd5e1;
+            margin-top: 8px;
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 99px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            transition: width 0.4s ease;
+            border-radius: 99px;
+        }
+
+        .fill-filo { background: linear-gradient(to left, #0284c7, #38bdf8); }
+        .fill-mahra { background: linear-gradient(to left, #db2777, #f472b6); }
+
+        /* --- المؤقت ومشغل الأصوات --- */
+        .timer-card {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 18px;
+            padding: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            gap: 15px;
+        }
+
+        #current-task-label {
+            color: #f472b6;
+            font-weight: 700;
+            font-size: 1.02rem;
+        }
+
+        .timer-display {
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #38bdf8;
+            margin-top: 4px;
+        }
+
+        .timer-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .sound-bar {
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 13px 18px;
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sound-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* --- الشات --- */
+        .chat-section {
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 18px;
+            padding: 18px;
+            margin-bottom: 20px;
+        }
+
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .section-head h3 {
+            font-size: 1.1rem;
+            color: #f472b6;
+        }
+
+        .chat-messages {
+            height: 225px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 10px;
+            background: rgba(9, 13, 22, 0.6);
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+
+        .msg-bubble {
+            max-width: 78%;
+            padding: 10px 14px;
+            border-radius: 14px;
+            font-size: 0.94rem;
+            line-height: 1.4;
+            word-wrap: break-word;
+        }
+
+        .msg-filo {
+            align-self: flex-start;
+            background: rgba(56, 189, 248, 0.18);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: #e0f2fe;
+        }
+
+        .msg-mahra {
+            align-self: flex-end;
+            background: rgba(244, 114, 182, 0.18);
+            border: 1px solid rgba(244, 114, 182, 0.35);
+            color: #fce7f3;
+        }
+
+        .msg-meta {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 0.75rem;
+            opacity: 0.75;
+            margin-bottom: 4px;
+        }
+
+        .chat-input-box {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* --- النماذج والجداول --- */
+        .add-section {
+            background: rgba(30, 41, 59, 0.85);
+            border-radius: 18px;
+            padding: 22px;
+            margin-bottom: 22px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .add-section h2 {
+            font-size: 1.18rem;
+            margin-bottom: 16px;
+            color: #e2e8f0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .form-group label {
+            font-size: 0.86rem;
+            color: #94a3b8;
+        }
+
+        select, input[type="text"], input[type="password"], input[type="time"], input[type="url"], input[type="number"], textarea {
+            padding: 10px 12px;
+            border-radius: 10px;
+            border: 1px solid #334155;
+            background: #0f172a;
+            color: #fff;
+            font-size: 0.94rem;
+            outline: none;
+        }
+
+        select:focus, input:focus, textarea:focus { border-color: #38bdf8; }
+
+        .btn {
+            border: none;
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .btn-add {
+            width: 100%;
+            background: linear-gradient(to left, #0284c7, #db2777);
+            color: white;
+            font-size: 1.02rem;
+            padding: 12px;
+        }
+
+        .btn-start { background: #10b981; color: #fff; }
+        .btn-pomo { background: #6366f1; color: #fff; }
+        .btn-exam { background: #e11d48; color: #fff; }
+        .btn-break { background: #0ea5e9; color: #fff; }
+        .btn-pause { background: #f59e0b; color: #fff; }
+        .btn-reset { background: #64748b; color: #fff; }
+
+        .boards-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 22px;
+        }
+
+        @media (max-width: 768px) {
+            .boards-wrapper { grid-template-columns: 1fr; }
+        }
+
+        .board {
+            background: rgba(15, 23, 42, 0.78);
+            border-radius: 18px;
+            padding: 20px;
+            border-top: 4px solid;
+        }
+
+        .filo-board { border-color: #38bdf8; }
+        .mahra-board { border-color: #f472b6; }
+
+        .board-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .filo-board .count-badge { background: rgba(56, 189, 248, 0.2); color: #38bdf8; padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; }
+        .mahra-board .count-badge { background: rgba(244, 114, 182, 0.2); color: #f472b6; padding: 4px 12px; border-radius: 20px; font-size: 0.85rem; }
+
+        .task-list, .extras-list {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .task-item, .extra-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 13px 15px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .task-item.done {
+            opacity: 0.55;
+            text-decoration: line-through;
+        }
+
+        .task-details h4, .extra-item strong { font-size: 1rem; margin-bottom: 3px; display: block; }
+        .task-meta, .extra-sub { font-size: 0.84rem; color: #94a3b8; }
+
+        .task-actions { display: flex; gap: 6px; }
+
+        .icon-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            padding: 6px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.84rem;
+        }
+
+        .delete-btn:hover { background: #ef4444; }
+
+        .small-btn {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid #475569;
+            color: #e2e8f0;
+            padding: 6px 12px;
+            border-radius: 9px;
+            font-size: 0.82rem;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .extra-link {
+            color: #38bdf8;
+            text-decoration: none;
+            font-size: 0.86rem;
+            word-break: break-all;
+        }
+
+        .syllabus-row {
+            background: rgba(255, 255, 255, 0.04);
+            padding: 12px 14px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+
+        .syllabus-row-head {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            accent-color: #f472b6;
+            cursor: pointer;
+        }
+
+        .grade-result-box {
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            padding: 14px;
+            border-radius: 14px;
+            text-align: center;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شاشة الدخول -->
+    <div id="login-screen">
+        <h1>✨ مهرتي وحلمنا ✨</h1>
+        <p>منصة مذاكرتنا الخاصة • الصف الثالث الثانوي</p>
+
+        <div class="login-group">
+            <label>اسم الدخول:</label>
+            <input type="text" id="username-input" class="login-input" placeholder="مهروتلي أو فيلوتي">
+        </div>
+
+        <div class="login-group">
+            <label>كلمة المرور:</label>
+            <input type="password" id="password-input" class="login-input" placeholder="أدخل الباسورد">
+        </div>
+
+        <button class="login-btn" onclick="handleLogin()">دخول للمنصة 🚀</button>
+        <div id="login-error"></div>
+    </div>
+
+    <!-- الشاشة الرئيسية -->
+    <div id="app-screen">
+        <div class="top-bar">
+            <div class="brand-title">
+                <h1>✨ منصة مهرتي وحلمنا ✨</h1>
+                <span class="sync-tag" id="sync-status-label">جاري الاتصال السحابي بـ Firebase...</span>
+            </div>
+            <div class="user-info">
+                <span id="active-user-badge" class="user-badge"></span>
+                <button class="small-btn" onclick="enableStudyNotifications()">🔔 تفعيل التنبيهات</button>
+                <button class="small-btn" onclick="exportBackup()">💾 تصدير نسخة</button>
+                <label class="small-btn" style="display:inline-block;">
+                    📂 استعادة
+                    <input type="file" id="import-file-input" accept=".json" style="display:none;" onchange="importBackup(event)">
+                </label>
+                <button class="logout-btn" onclick="logout()">خروج</button>
+            </div>
+        </div>
+
+        <!-- شريط التبويبات -->
+        <nav class="tabs-nav">
+            <button class="tab-btn active" onclick="switchTab('tab-home', this)">🏠 الرئيسية والشات</button>
+            <button class="tab-btn" onclick="switchTab('tab-schedules', this)">📅 الجداول والمهام</button>
+            <button class="tab-btn" onclick="switchTab('tab-study-tools', this)">🧠 القوانين والأخطاء والروابط</button>
+            <button class="tab-btn" onclick="switchTab('tab-progress-goals', this)">📊 المنهج والمجموع والكبسولة</button>
+        </nav>
+
+        <!-- ==================== التبويب 1: الرئيسية ==================== -->
+        <div id="tab-home" class="tab-panel active">
+            <!-- بطاقة الآية التشجيعية -->
+            <div class="verse-card">
+                <div>
+                    <div class="verse-text" id="daily-verse-text">"أَسْتَطِيعُ كُلَّ شَيْءٍ فِي الْمَسِيحِ الَّذِي يُقَوِّينِي."</div>
+                    <span class="verse-ref" id="daily-verse-ref">فيلبي 4 : 13</span>
+                </div>
+                <button class="small-btn" onclick="nextVerse()">✝️ آية تشجيع جديدة</button>
+            </div>
+
+            <!-- عداد تنازلي للثانوية العامة 2027 -->
+            <div class="countdown-banner">
+                <div>
+                    <strong style="color: #f472b6;">⏳ العد التنازلي لبداية امتحانات الثانوية العامة 2027</strong>
+                    <div style="font-size: 0.82rem; color: #94a3b8;">الموعد المقرر: السبت 26 يونيو 2027</div>
+                </div>
+                <div class="countdown-boxes">
+                    <div class="cd-box"><span id="cd-days">00</span><small>يوم</small></div>
+                    <div class="cd-box"><span id="cd-hours">00</span><small>ساعة</small></div>
+                    <div class="cd-box"><span id="cd-mins">00</span><small>دقيقة</small></div>
+                    <div class="cd-box"><span id="cd-secs">00</span><small>ثانية</small></div>
+                </div>
+            </div>
+
+            <!-- الهدف الأساسي لليوم -->
+            <div class="daily-focus-banner">
+                <div class="focus-box">
+                    <strong style="color: #38bdf8;">🎯 هدف فيلوتي الأساسي اليوم:</strong>
+                    <p id="filo-daily-goal-text">لم يُحدد بعد</p>
+                </div>
+                <div class="focus-box mahra">
+                    <strong style="color: #f472b6;">🎯 هدف مهروتلي الأساسي اليوم:</strong>
+                    <p id="mahra-daily-goal-text">لم يُحدد بعد</p>
+                </div>
+            </div>
+
+            <!-- حالة الطرف الآخر (متصل الآن في الوقت الفعلي) والمزاج -->
+            <div class="partner-status-card">
+                <div class="status-indicator">
+                    <div id="partner-dot" class="pulse-dot idle"></div>
+                    <div>
+                        <strong id="partner-name-label" style="color: #f472b6;">حالة شريكك:</strong>
+                        <span id="partner-activity-text" style="color: #e2e8f0; margin-right: 6px;">⚪ غير متصل حالياً</span>
+                    </div>
+                </div>
+
+                <div class="status-controls">
+                    <button class="nudge-btn" onclick="sendCheerNudge()">💖 نبضة تشجيع فورية</button>
+
+                    <select id="my-mood-select" onchange="updateMyMood()">
+                        <option value="نشيط ومستعد 🔋100%">مزاجي: نشيط ومستعد 🔋100%</option>
+                        <option value="مبسوط ومتفائل 😊">مزاجي: مبسوط ومتفائل 😊</option>
+                        <option value="محتاج تشجيع 🥺">مزاجي: محتاج تشجيع 🥺</option>
+                        <option value="مضغوط من المذاكرة 😵‍💫">مزاجي: مضغوط من المذاكرة 😵‍💫</option>
+                    </select>
+
+                    <select id="my-status-select" onchange="updateMyManualStatus()">
+                        <option value="متواجد ومستعد للمذاكرة 💪">متواجد ومستعد للمذاكرة 💪</option>
+                        <option value="في استراحة قصيرة ☕">في استراحة قصيرة ☕</option>
+                        <option value="بحل امتحانات شاملة 📝">بحل امتحانات شاملة 📝</option>
+                        <option value="في الدرس حالياً 🏫">في الدرس حالياً 🏫</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- تحديث الهدف الأساسي لليوم -->
+            <section class="add-section" style="padding: 16px 20px;">
+                <div class="form-grid" style="grid-template-columns: 2fr auto; margin-bottom: 0;">
+                    <input type="text" id="daily-goal-input" placeholder="اكتب هدفك الأساسي لليوم...">
+                    <button class="btn btn-pomo" onclick="saveDailyGoal()">تحديث هدفي اليومي 🎯</button>
+                </div>
+            </section>
+
+            <!-- لوحة الإنجاز والنجوم والمزاج -->
+            <div class="progress-grid">
+                <div class="progress-card">
+                    <div class="progress-top">
+                        <span style="color: #38bdf8;">📐 فيلوتي (علمي رياضة)</span>
+                        <span id="filo-stars-badge">⭐ 0 نجمة</span>
+                        <span id="filo-progress-text">0% (0/0)</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div id="filo-progress-bar" class="progress-bar-fill fill-filo"></div>
+                    </div>
+                    <div class="mood-line" id="filo-mood-display">المزاج والطاقة: نشيط ومستعد 🔋100%</div>
+                </div>
+
+                <div class="progress-card">
+                    <div class="progress-top">
+                        <span style="color: #f472b6;">📚 مهروتلي (أدبي)</span>
+                        <span id="mahra-stars-badge">⭐ 0 نجمة</span>
+                        <span id="mahra-progress-text">0% (0/0)</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div id="mahra-progress-bar" class="progress-bar-fill fill-mahra"></div>
+                    </div>
+                    <div class="mood-line" id="mahra-mood-display">المزاج والطاقة: نشيط ومستعد 🔋100%</div>
+                </div>
+            </div>
+
+            <!-- المؤقت (مفتوح + بومودورو + امتحان تجريبي + استراحة) -->
+            <section class="timer-card">
+                <div class="timer-info">
+                    <span id="current-task-label">اختر مادة أو ابدأ مؤقت المذاكرة أو الامتحان أو الاستراحة</span>
+                    <div class="timer-display" id="timer-display">00:00:00</div>
+                </div>
+                <div class="timer-controls">
+                    <button class="btn btn-start" onclick="startStopwatch()">عداد مفتوح ▶</button>
+                    <button class="btn btn-pomo" onclick="startCountdownTimer(50, 'جلسة تركيز 50 د', true)">بومودورو 50 د 🎯</button>
+                    <button class="btn btn-exam" onclick="startCountdownTimer(60, 'امتحان تجريبي 60 د', true)">امتحان 60 د 📝</button>
+                    <button class="btn btn-exam" onclick="startCountdownTimer(180, 'امتحان شامل 180 د', true)">شامل 180 د ⏱️</button>
+                    <button class="btn btn-break" onclick="startCountdownTimer(5, 'استراحة قصيرة 5 د', false)">راحة 5 د ☕</button>
+                    <button class="btn btn-break" onclick="startCountdownTimer(15, 'استراحة 15 د', false)">راحة 15 د 🛋️</button>
+                    <button class="btn btn-pause" onclick="pauseTimer()">إيقاف ⏸</button>
+                    <button class="btn btn-reset" onclick="resetTimer()">تصفير ↺</button>
+                </div>
+            </section>
+
+            <!-- مشغل أصوات التركيز الهادئة -->
+            <div class="sound-bar">
+                <strong style="color: #93c5fd;">🎧 أصوات هادئة للتركيز:</strong>
+                <div class="sound-buttons">
+                    <button class="small-btn" onclick="toggleAmbientSound('rain')">🌧️ صوت المطر</button>
+                    <button class="small-btn" onclick="toggleAmbientSound('soft')">🌊 هدوء التركيز</button>
+                    <button class="small-btn" onclick="stopAmbientSound()">⏹️ إيقاف الصوت</button>
+                </div>
+            </div>
+
+            <!-- الشات المباشر -->
+            <section class="chat-section">
+                <div class="section-head">
+                    <h3>💬 رسائلنا المباشرة</h3>
+                    <button class="small-btn" onclick="clearChat()">مسح المحادثة</button>
+                </div>
+                <div class="chat-messages" id="chat-messages"></div>
+                <div class="chat-input-box">
+                    <input type="text" id="chat-input" placeholder="اكتب رسالة أو تشجيع..." onkeypress="if(event.key==='Enter') sendMessage()" style="flex:1;">
+                    <button class="btn" style="background: linear-gradient(to left, #0284c7, #db2777); color:#fff;" onclick="sendMessage()">إرسال 💌</button>
+                </div>
+            </section>
+        </div>
+
+        <!-- ==================== التبويب 2: الجداول والمهام ==================== -->
+        <div id="tab-schedules" class="tab-panel">
+            <section class="add-section">
+                <h2>⚡ مهام اليوم السريعة (To-Do اليومي)</h2>
+                <div class="form-grid" style="grid-template-columns: 2fr auto;">
+                    <input type="text" id="daily-todo-input" placeholder="مثال: حل واجب الفيزياء أو مراجعة درس التاريخ..." onkeypress="if(event.key==='Enter') addDailyTodo()">
+                    <button class="btn btn-start" onclick="addDailyTodo()">إضافة لليوم +</button>
+                </div>
+                <div id="daily-todo-list" class="extras-list"></div>
+            </section>
+
+            <section class="add-section">
+                <h2 id="add-form-title">➕ إضافة مادة للجدول الأسبوعي</h2>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>المادة الدراسية:</label>
+                        <select id="subject-select"></select>
+                    </div>
+                    <div class="form-group">
+                        <label>يوم الأسبوع:</label>
+                        <select id="day-select">
+                            <option value="السبت">السبت</option>
+                            <option value="الأحد">الأحد</option>
+                            <option value="الإثنين">الإثنين</option>
+                            <option value="الثلاثاء">الثلاثاء</option>
+                            <option value="الأربعاء">الأربعاء</option>
+                            <option value="الخميس">الخميس</option>
+                            <option value="الجمعة">الجمعة</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>من الساعة:</label>
+                        <input type="time" id="start-time" value="16:00">
+                    </div>
+                    <div class="form-group">
+                        <label>إلى الساعة:</label>
+                        <input type="time" id="end-time" value="18:00">
+                    </div>
+                    <div class="form-group">
+                        <label>الدرس / الجزئية:</label>
+                        <input type="text" id="topic-input" placeholder="مثال: حل تمارين الباب الأول">
+                    </div>
+                </div>
+                <button class="btn btn-add" onclick="addSchedule()">إضافة للجدول ✨</button>
+            </section>
+
+            <div class="boards-wrapper">
+                <section class="board filo-board">
+                    <div class="board-header">
+                        <h3>📐 جدول فيلوتي (علمي رياضة)</h3>
+                        <span class="count-badge" id="filo-count">0 مهام</span>
+                    </div>
+                    <div id="filo-list" class="task-list"></div>
+                </section>
+
+                <section class="board mahra-board">
+                    <div class="board-header">
+                        <h3>📚 جدول مهروتلي (أدبي)</h3>
+                        <span class="count-badge" id="mahra-count">0 مهام</span>
+                    </div>
+                    <div id="mahra-list" class="task-list"></div>
+                </section>
+            </div>
+        </div>
+
+        <!-- ==================== التبويب 3: القوانين والأخطاء والأسئلة والروابط ==================== -->
+        <div id="tab-study-tools" class="tab-panel">
+            <section class="add-section" style="border-top: 4px solid #38bdf8;">
+                <h2>📐 مفكرة القوانين والمفاهيم السريعة (للمراجعة الفورية)</h2>
+                <div class="form-grid">
+                    <input type="text" id="formula-subject-input" placeholder="المادة (مثال: فيزياء / تفاضل / تاريخ)...">
+                    <input type="text" id="formula-title-input" placeholder="عنوان القانون أو التاريخ / المفهوم...">
+                    <input type="text" id="formula-content-input" placeholder="نص القانون أو المعلومة المختصرة...">
+                </div>
+                <button class="btn btn-pomo" style="width:100%;" onclick="addFormula()">حفظ في مفكرة القوانين 📌</button>
+                <div id="formulas-list" class="extras-list" style="margin-top:14px;"></div>
+            </section>
+
+            <section class="add-section" style="border-top: 4px solid #ef4444;">
+                <h2>📝 مفكرة أخطاء الامتحانات والأسئلة الواقفة</h2>
+                <div class="form-grid">
+                    <input type="text" id="mistake-subject-input" placeholder="المادة (مثال: فيزياء / تاريخ)...">
+                    <input type="text" id="mistake-question-input" placeholder="السؤال أو النقطة التي أخطأت فيها...">
+                    <input type="text" id="mistake-reason-input" placeholder="سبب الخطأ (تسرع / قانون / قاعدة)...">
+                </div>
+                <button class="btn" style="background:#dc2626; color:#fff; width:100%;" onclick="addMistake()">تسجيل الخطأ للمراجعة لاحقاً</button>
+                <div id="mistakes-list" class="extras-list" style="margin-top:14px;"></div>
+            </section>
+
+            <div class="boards-wrapper">
+                <section class="board" style="border-color: #a855f7;">
+                    <div class="board-header">
+                        <h3>🧠 بنك الأسئلة والتحديات</h3>
+                    </div>
+                    <div class="form-grid" style="grid-template-columns: 1fr;">
+                        <input type="text" id="challenge-q-input" placeholder="اكتب سؤال تحدي أو معلومة للطرف الآخر...">
+                        <input type="text" id="challenge-a-input" placeholder="الإجابة أو ملحوظة الحل (اختياري)...">
+                        <button class="btn" style="background:#7e22ce; color:#fff;" onclick="addChallenge()">إضافة التحدي</button>
+                    </div>
+                    <div id="challenges-list" class="extras-list"></div>
+                </section>
+
+                <section class="board" style="border-color: #10b981;">
+                    <div class="board-header">
+                        <h3>🔗 مكتبة الروابط والملخصات</h3>
+                    </div>
+                    <div class="form-grid" style="grid-template-columns: 1fr;">
+                        <input type="text" id="resource-title-input" placeholder="عنوان الفيديو أو الملخص...">
+                        <input type="url" id="resource-url-input" placeholder="ضع الرابط هنا (https://...)">
+                        <button class="btn" style="background:#059669; color:#fff;" onclick="addResource()">حفظ الرابط</button>
+                    </div>
+                    <div id="resources-list" class="extras-list"></div>
+                </section>
+            </div>
+        </div>
+
+        <!-- ==================== التبويب 4: المنهج والمجموع والكبسولة ==================== -->
+        <div id="tab-progress-goals" class="tab-panel">
+            <div class="boards-wrapper">
+                <section class="board filo-board">
+                    <div class="board-header">
+                        <h3>📈 تقدم منهج فيلوتي (علمي رياضة)</h3>
+                    </div>
+                    <div id="filo-syllabus-box"></div>
+                </section>
+
+                <section class="board mahra-board">
+                    <div class="board-header">
+                        <h3>📈 تقدم منهج مهروتلي (أدبي)</h3>
+                    </div>
+                    <div id="mahra-syllabus-box"></div>
+                </section>
+            </div>
+
+            <section class="add-section" style="border-top: 4px solid #38bdf8;">
+                <h2 id="grade-calc-title">🧮 حاسبة المجموع وتوقعات النتيجة (نظام 320 درجة)</h2>
+                <div class="form-grid" id="grade-inputs-grid"></div>
+                <button class="btn btn-add" onclick="calculateGrades()">احسب المجموع والنسبة المئوية ✨</button>
+                <div class="grade-result-box" id="grade-result-box">
+                    أدخل درجاتك المتوقعة أو درجات الامتحانات الشاملة لحساب المجموع من 320 والنسبة المئوية
+                </div>
+            </section>
+
+            <section class="add-section" style="border-top: 4px solid #f59e0b;">
+                <h2>💌 كبسولة الذكريات وأهداف يوم النتيجة</h2>
+                <div class="form-grid" style="grid-template-columns: 1fr;">
+                    <input type="text" id="capsule-goal-input" placeholder="الكلية أو الحلم الذي تستعد له...">
+                    <textarea id="capsule-note-input" rows="2" placeholder="اكتب رسالة أو ذكرى حلوة ليوم النتيجة..."></textarea>
+                    <button class="btn" style="background:#d97706; color:#fff;" onclick="addCapsuleNote()">حفظ في الكبسولة 🔒</button>
+                </div>
+                <div id="capsule-list" class="extras-list"></div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        const FIREBASE_DB_URL = "https://mahra-filo-platform-default-rtdb.firebaseio.com";
+
+        const VERSES = [
+            { text: "\"أَسْتَطِيعُ كُلَّ شَيْءٍ فِي الْمَسِيحِ الَّذِي يُقَوِّينِي.\"", ref: "فيلبي 4 : 13" },
+            { text: "\"لِأَنِّي عَرَفْتُ الْأَفْكَارَ الَّتِي أَنَا مُفْتَكِرٌ بِهَا عَنْكُمْ، يَقُولُ الرَّبُّ: أَفْكَارَ سَلَامٍ لَا شَرٍّ، لِأُعْطِيَكُمْ آخِرَةً وَرَجَاءً.\"", ref: "إرميا 29 : 11" },
+            { text: "\"تَشَدَّدُوا وَتَشَجَّعُوا. لَا تَخَافُوا وَلَا تَرْهَبُوا... لِأَنَّ الرَّبَّ إِلَهَكَ سَائِرٌ مَعَكَ.\"", ref: "تثنية 31 : 6" },
+            { text: "\"سَلِّمْ لِلرَّبِّ طَرِيقَكَ، وَاتَّكِلْ عَلَيْهِ وَهُوَ يُجْرِي.\"", ref: "مزمور 37 : 5" },
+            { text: "\"وَالَّذِينَ يَنْتَظِرُونَ الرَّبَّ يُجَدِّدُونَ قُوَّةً. يَرْفَعُونَ أَجْنِحَةً كَالنُّسُورِ.\"", ref: "إشعياء 40 : 31" },
+            { text: "\"لَا تَخَفْ، لِأَنِّي مَعَكَ. لَا تَتَلَفَّتْ، لِأَنِّي إِلَهُكَ. قَدْ أَيَّدْتُكَ وَأَعَنْتُكَ.\"", ref: "إشعياء 41 : 10" },
+            { text: "\"اِفْرَحُوا فِي الرَّجَاءِ، صَابِرِينَ فِي الضِّيقِ، مُواظِبِينَ عَلَى الصَّلَاةِ.\"", ref: "رومية 12 : 12" }
+        ];
+        let verseIndex = 0;
+
+        function nextVerse() {
+            verseIndex = (verseIndex + 1) % VERSES.length;
+            document.getElementById('daily-verse-text').textContent = VERSES[verseIndex].text;
+            document.getElementById('daily-verse-ref').textContent = VERSES[verseIndex].ref;
+        }
+
+        const USERS = {
+            "مهروتلي": {
+                pass: "01282",
+                role: "mahra",
+                displayName: "مهروتلي",
+                trackName: "أدبي 📚",
+                partnerRole: "filo",
+                partnerName: "فيلوتي"
+            },
+            "فيلوتي": {
+                pass: "012122",
+                role: "filo",
+                displayName: "فيلوتي",
+                trackName: "علمي رياضة 📐",
+                partnerRole: "mahra",
+                partnerName: "مهروتلي"
+            }
+        };
+
+        const SUBJECTS = {
+            filo: [
+                "الرياضيات البحتة (تفاضل وتكامل / جبر وهندسة)",
+                "الرياضيات التطبيقية (استاتيكا وديناميكا)",
+                "الفيزياء",
+                "الكيمياء",
+                "اللغة العربية",
+                "اللغة الإنجليزية",
+                "اللغة الأجنبية الثانية"
+            ],
+            mahra: [
+                "التاريخ",
+                "الجغرافيا السياسية",
+                "الفلسفة والمنطق",
+                "علم النفس والاجتماع",
+                "اللغة العربية",
+                "اللغة الإنجليزية",
+                "اللغة الأجنبية الثانية"
+            ]
+        };
+
+        const GRADE_SUBJECTS = {
+            filo: [
+                { id: "ar", name: "اللغة العربية", max: 80 },
+                { id: "en", name: "اللغة الأجنبية الأولى", max: 60 },
+                { id: "math", name: "الرياضيات (بحتة وتطبيقية)", max: 60 },
+                { id: "phys", name: "الفيزياء", max: 60 },
+                { id: "chem", name: "الكيمياء", max: 60 }
+            ],
+            mahra: [
+                { id: "ar", name: "اللغة العربية", max: 80 },
+                { id: "en", name: "اللغة الأجنبية الأولى", max: 60 },
+                { id: "hist", name: "التاريخ", max: 60 },
+                { id: "geo", name: "الجغرافيا", max: 60 },
+                { id: "stat", name: "الإحصاء", max: 60 }
+            ]
+        };
+
+        let currentUser = null;
+        let latestPartnerPresence = null;
+        let presenceInterval = null;
+
+        let appState = {
+            schedules: [],
+            dailyTodos: [],
+            formulas: [],
+            mistakes: [],
+            messages: [],
+            challenges: [],
+            resources: [],
+            capsule: [],
+            syllabus: { filo: {}, mahra: {} },
+            dailyGoals: { filo: "لم يُحدد بعد", mahra: "لم يُحدد بعد" },
+            stars: { filo: 0, mahra: 0 },
+            moods: { filo: "نشيط ومستعد 🔋100%", mahra: "نشيط ومستعد 🔋100%" },
+            statuses: {
+                filo: "متواجد ومستعد للمذاكرة 💪",
+                mahra: "متواجدة ومستعدة للمذاكرة 💪"
+            }
+        };
+
+        // --- التنبيهات الدراسية والتشجيعية ---
+        async function registerStudyServiceWorker() {
+            if ("serviceWorker" in navigator && window.isSecureContext) {
+                try {
+                    await navigator.serviceWorker.register("./sw.js");
+                } catch (e) {}
+            }
+        }
+
+        async function enableStudyNotifications() {
+            if (!("Notification" in window)) {
+                alert("هذا المتصفح لا يدعم إشعارات الويب.");
+                return;
+            }
+            const permission = await Notification.requestPermission();
+            if (permission === "granted") {
+                await registerStudyServiceWorker();
+                triggerLocalStudyNotification("منصة مهرتي وحلمنا", "تم تفعيل التنبيهات الدراسية بنجاح ✨");
+            } else {
+                alert("لم يتم السماح بالإشعارات. يمكنك تفعيلها من إعدادات المتصفح.");
+            }
+        }
+
+        function triggerLocalStudyNotification(title, body) {
+            if (!("Notification" in window) || Notification.permission !== "granted") return;
+            if ("serviceWorker" in navigator && navigator.serviceWorker.controller) {
+                navigator.serviceWorker.ready.then((reg) => {
+                    reg.showNotification(title, { body, dir: "rtl", lang: "ar" });
+                }).catch(() => {
+                    new Notification(title, { body, dir: "rtl", lang: "ar" });
+                });
+            } else {
+                new Notification(title, { body, dir: "rtl", lang: "ar" });
+            }
+        }
+
+        function switchTab(tabId, btnEl) {
+            document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            btnEl.classList.add('active');
+        }
+
+        function loadLocalState() {
+            const saved = JSON.parse(localStorage.getItem('mahraFiloCompleteStateV7'));
+            if (saved) {
+                appState = {
+                    ...appState,
+                    ...saved,
+                    syllabus: {
+                        filo: { ...(saved.syllabus?.filo || {}) },
+                        mahra: { ...(saved.syllabus?.mahra || {}) }
+                    },
+                    dailyGoals: { ...appState.dailyGoals, ...(saved.dailyGoals || {}) },
+                    stars: { ...appState.stars, ...(saved.stars || {}) },
+                    moods: { ...appState.moods, ...(saved.moods || {}) },
+                    statuses: { ...appState.statuses, ...(saved.statuses || {}) }
+                };
+            }
+        }
+
+        function saveState() {
+            localStorage.setItem('mahraFiloCompleteStateV7', JSON.stringify(appState));
+            if (FIREBASE_DB_URL) {
+                fetch(`${FIREBASE_DB_URL}/mahraFiloCompleteStateV7.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(appState)
+                }).catch(() => {});
+            }
+            renderAll();
+        }
+
+        async function syncFromCloud() {
+            if (!FIREBASE_DB_URL) return;
+            try {
+                const prevCount = appState.messages.length;
+                const res = await fetch(`${FIREBASE_DB_URL}/mahraFiloCompleteStateV7.json`);
+                const remote = await res.json();
+                if (remote) {
+                    appState = {
+                        ...appState,
+                        ...remote,
+                        syllabus: {
+                            filo: { ...(remote.syllabus?.filo || {}) },
+                            mahra: { ...(remote.syllabus?.mahra || {}) }
+                        },
+                        dailyGoals: { ...appState.dailyGoals, ...(remote.dailyGoals || {}) },
+                        stars: { ...appState.stars, ...(remote.stars || {}) },
+                        moods: { ...appState.moods, ...(remote.moods || {}) },
+                        statuses: { ...appState.statuses, ...(remote.statuses || {}) }
+                    };
+                    localStorage.setItem('mahraFiloCompleteStateV7', JSON.stringify(appState));
+                    if (currentUser) {
+                        if (appState.messages.length > prevCount) {
+                            const lastMsg = appState.messages[appState.messages.length - 1];
+                            if (lastMsg && lastMsg.senderRole !== currentUser.role) {
+                                triggerLocalStudyNotification(`رسالة من ${lastMsg.senderName}`, lastMsg.text);
+                            }
+                        }
+                        renderAll();
+                    }
+                }
+            } catch (e) {}
+        }
+
+        // --- نظام "متصل الآن" في الوقت الفعلي ---
+        function getPresenceNodeUrl(role) {
+            return `${FIREBASE_DB_URL}/presence/${role}.json`;
+        }
+
+        async function sendPresenceHeartbeat(isOnline = true) {
+            if (!FIREBASE_DB_URL || !currentUser) return;
+            const payload = {
+                online: isOnline,
+                lastSeen: Date.now(),
+                displayName: currentUser.displayName
+            };
+            try {
+                await fetch(getPresenceNodeUrl(currentUser.role), {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+            } catch (e) {}
+        }
+
+        async function pollPartnerPresence() {
+            if (!FIREBASE_DB_URL || !currentUser) {
+                latestPartnerPresence = null;
+                refreshPartnerStatusUI();
+                return;
+            }
+            try {
+                const res = await fetch(getPresenceNodeUrl(currentUser.partnerRole));
+                latestPartnerPresence = await res.json();
+            } catch (e) {
+                latestPartnerPresence = null;
+            }
+            refreshPartnerStatusUI();
+        }
+
+        function startLivePresence() {
+            stopLivePresence();
+            if (!FIREBASE_DB_URL || !currentUser) return;
+            sendPresenceHeartbeat(true);
+            pollPartnerPresence();
+            presenceInterval = setInterval(() => {
+                if (!document.hidden) {
+                    sendPresenceHeartbeat(true);
+                }
+                pollPartnerPresence();
+            }, 5000);
+        }
+
+        function stopLivePresence() {
+            if (presenceInterval) {
+                clearInterval(presenceInterval);
+                presenceInterval = null;
+            }
+        }
+
+        window.addEventListener('beforeunload', () => {
+            if (!FIREBASE_DB_URL || !currentUser) return;
+            fetch(getPresenceNodeUrl(currentUser.role), {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    online: false,
+                    lastSeen: Date.now(),
+                    displayName: currentUser.displayName
+                }),
+                keepalive: true
+            }).catch(() => {});
+        });
+
+        function exportBackup() {
+            const dataStr = JSON.stringify(appState, null, 2);
+            const blob = new Blob([dataStr], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `mahra-filo-backup-${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function importBackup(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    appState = { ...appState, ...parsed };
+                    saveState();
+                    alert("تمت استعادة النسخة الاحتياطية بنجاح ✨");
+                } catch (err) {
+                    alert("ملف النسخة الاحتياطية غير صالح.");
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function handleLogin() {
+            const nameInput = document.getElementById('username-input').value.trim();
+            const passInput = document.getElementById('password-input').value.trim();
+            const errorBox = document.getElementById('login-error');
+
+            if (USERS[nameInput] && USERS[nameInput].pass === passInput) {
+                currentUser = USERS[nameInput];
+                sessionStorage.setItem('loggedUserKey', nameInput);
+                errorBox.textContent = "";
+                initApp();
+            } else {
+                errorBox.textContent = "⚠️ الاسم أو الباسورد غير صحيح.";
+            }
+        }
+
+        document.getElementById('password-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleLogin();
+        });
+
+        async function logout() {
+            await sendPresenceHeartbeat(false);
+            stopLivePresence();
+            sessionStorage.removeItem('loggedUserKey');
+            currentUser = null;
+            latestPartnerPresence = null;
+            pauseTimer();
+            stopAmbientSound();
+            document.getElementById('app-screen').style.display = 'none';
+            document.getElementById('login-screen').style.display = 'block';
+            document.getElementById('password-input').value = '';
+        }
+
+        function initApp() {
+            loadLocalState();
+            registerStudyServiceWorker();
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('app-screen').style.display = 'block';
+
+            if (FIREBASE_DB_URL) {
+                document.getElementById('sync-status-label').textContent = "متصل بالمزامنة السحابية المباشرة وحالة الحضور الحية (Firebase)";
+                syncFromCloud();
+                startLivePresence();
+                setInterval(syncFromCloud, 3000);
+            }
+
+            const badge = document.getElementById('active-user-badge');
+            badge.textContent = `أهلاً يا ${currentUser.displayName} (${currentUser.trackName})`;
+            badge.className = `user-badge ${currentUser.role === 'filo' ? 'badge-filo' : 'badge-mahra'}`;
+
+            document.getElementById('add-form-title').textContent = `➕ إضافة مادة لجدول ${currentUser.displayName} (${currentUser.trackName})`;
+            document.getElementById('partner-name-label').textContent = `حالة ${currentUser.partnerName}:`;
+
+            const subjectSelect = document.getElementById('subject-select');
+            subjectSelect.innerHTML = '';
+            SUBJECTS[currentUser.role].forEach(sub => {
+                const opt = document.createElement('option');
+                opt.value = sub;
+                opt.textContent = sub;
+                subjectSelect.appendChild(opt);
+            });
+
+            setupGradeCalculator();
+            renderAll();
+        }
+
+        function setupGradeCalculator() {
+            document.getElementById('grade-calc-title').textContent = `🧮 حاسبة المجموع وتوقعات النتيجة - ${currentUser.displayName} (${currentUser.trackName}) من 320 درجة`;
+            const grid = document.getElementById('grade-inputs-grid');
+            grid.innerHTML = '';
+            GRADE_SUBJECTS[currentUser.role].forEach(sub => {
+                const div = document.createElement('div');
+                div.className = 'form-group';
+                div.innerHTML = `
+                    <label>${sub.name} (من ${sub.max}):</label>
+                    <input type="number" id="grade-in-${sub.id}" min="0" max="${sub.max}" placeholder="الدرجة من ${sub.max}">
+                `;
+                grid.appendChild(div);
+            });
+        }
+
+        function calculateGrades() {
+            let total = 0;
+            GRADE_SUBJECTS[currentUser.role].forEach(sub => {
+                const val = parseFloat(document.getElementById(`grade-in-${sub.id}`).value) || 0;
+                total += Math.min(sub.max, Math.max(0, val));
+            });
+            const pct = ((total / 320) * 100).toFixed(2);
+            document.getElementById('grade-result-box').innerHTML = `
+                <strong style="font-size:1.2rem; color:#38bdf8;">المجموع الكلي: ${total} / 320 درجة</strong>
+                <div style="font-size:1.1rem; color:#f472b6; margin-top:4px;">النسبة المئوية: ${pct}%</div>
+            `;
+        }
+
+        function updateSyllabusProgress(role, subjectName, val) {
+            appState.syllabus[role][subjectName] = parseInt(val);
+            saveState();
+        }
+
+        function renderSyllabus() {
+            ['filo', 'mahra'].forEach(role => {
+                const container = document.getElementById(`${role}-syllabus-box`);
+                container.innerHTML = '';
+                const isMine = currentUser.role === role;
+
+                SUBJECTS[role].forEach(sub => {
+                    const pct = appState.syllabus[role][sub] || 0;
+                    const row = document.createElement('div');
+                    row.className = 'syllabus-row';
+                    row.innerHTML = `
+                        <div class="syllabus-row-head">
+                            <span>${sub}</span>
+                            <strong>${pct}%</strong>
+                        </div>
+                        <input type="range" min="0" max="100" value="${pct}" ${isMine ? '' : 'disabled'}
+                            onchange="updateSyllabusProgress('${role}', '${sub}', this.value)">
+                    `;
+                    container.appendChild(row);
+                });
+            });
+        }
+
+        function updateCountdown() {
+            const targetDate = new Date("2027-06-26T09:00:00").getTime();
+            const now = new Date().getTime();
+            const diff = Math.max(0, targetDate - now);
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const mins = Math.floor((diff / (1000 * 60)) % 60);
+            const secs = Math.floor((diff / 1000) % 60);
+
+            const dEl = document.getElementById('cd-days');
+            if (dEl) {
+                dEl.textContent = String(days).padStart(2, '0');
+                document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('cd-mins').textContent = String(mins).padStart(2, '0');
+                document.getElementById('cd-secs').textContent = String(secs).padStart(2, '0');
+            }
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        function saveDailyGoal() {
+            const input = document.getElementById('daily-goal-input');
+            const val = input.value.trim();
+            if (!val || !currentUser) return;
+            appState.dailyGoals[currentUser.role] = val;
+            input.value = '';
+            saveState();
+        }
+
+        function renderDailyGoals() {
+            document.getElementById('filo-daily-goal-text').textContent = appState.dailyGoals.filo || "لم يُحدد بعد";
+            document.getElementById('mahra-daily-goal-text').textContent = appState.dailyGoals.mahra || "لم يُحدد بعد";
+        }
+
+        function setMyStatus(statusText) {
+            if (!currentUser) return;
+            appState.statuses[currentUser.role] = statusText;
+            saveState();
+        }
+
+        function updateMyManualStatus() {
+            setMyStatus(document.getElementById('my-status-select').value);
+        }
+
+        function updateMyMood() {
+            if (!currentUser) return;
+            appState.moods[currentUser.role] = document.getElementById('my-mood-select').value;
+            saveState();
+        }
+
+        function addStars(role, amount) {
+            appState.stars[role] = (appState.stars[role] || 0) + amount;
+        }
+
+        function sendCheerNudge() {
+            if (!currentUser) return;
+            const cheerMsg = currentUser.role === 'filo'
+                ? "💖 يلا يا مهروتلي يا بطلة الأدبي، ربنا يقويكي وخطوة جديدة تقربنا لحلمنا!"
+                : "💖 يلا يا فيلوتي يا بطل علمي رياضة، ربنا يقويك وركّز واحنا قدها!";
+            pushChatMessage(cheerMsg);
+        }
+
+        function refreshPartnerStatusUI() {
+            const partnerActivity = appState.statuses[currentUser.partnerRole] || "متواجد";
+            const dot = document.getElementById('partner-dot');
+            const textEl = document.getElementById('partner-activity-text');
+
+            if (FIREBASE_DB_URL && latestPartnerPresence) {
+                const isFresh = Boolean(latestPartnerPresence.online) &&
+                    (Date.now() - Number(latestPartnerPresence.lastSeen || 0) < 20000);
+
+                if (isFresh) {
+                    dot.className = 'pulse-dot';
+                    textEl.textContent = `🟢 متصل الآن — ${partnerActivity}`;
+                } else {
+                    dot.className = 'pulse-dot idle';
+                    const lastTime = latestPartnerPresence.lastSeen
+                        ? new Date(Number(latestPartnerPresence.lastSeen)).toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' })
+                        : "";
+                    textEl.textContent = lastTime
+                        ? `⚪ غير متصل حالياً (آخر ظهور: ${lastTime})`
+                        : "⚪ غير متصل حالياً";
+                }
+            } else {
+                dot.className = 'pulse-dot idle';
+                textEl.textContent = `⚪ غير متصل بالسحابة — ${partnerActivity}`;
+            }
+
+            document.getElementById('filo-stars-badge').textContent = `⭐ ${appState.stars.filo || 0} نجمة`;
+            document.getElementById('mahra-stars-badge').textContent = `⭐ ${appState.stars.mahra || 0} نجمة`;
+            document.getElementById('filo-mood-display').textContent = `المزاج والطاقة: ${appState.moods.filo || "نشيط 🔋100%"}`;
+            document.getElementById('mahra-mood-display').textContent = `المزاج والطاقة: ${appState.moods.mahra || "نشيط 🔋100%"}`;
+        }
+
+        function pushChatMessage(text) {
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+            appState.messages.push({
+                id: Date.now() + Math.random(),
+                senderRole: currentUser.role,
+                senderName: currentUser.displayName,
+                text,
+                time: timeStr
+            });
+            saveState();
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            if (!text || !currentUser) return;
+            pushChatMessage(text);
+            input.value = '';
+        }
+
+        function clearChat() {
+            appState.messages = [];
+            saveState();
+        }
+
+        function renderMessages() {
+            const chatBox = document.getElementById('chat-messages');
+            chatBox.innerHTML = '';
+            if (!appState.messages.length) {
+                chatBox.innerHTML = `<div style="text-align:center; color:#64748b; margin-top:75px;">ابدأوا المحادثة برسالة تشجيع ✨</div>`;
+                return;
+            }
+            appState.messages.forEach(msg => {
+                const div = document.createElement('div');
+                div.className = `msg-bubble ${msg.senderRole === 'filo' ? 'msg-filo' : 'msg-mahra'}`;
+                div.innerHTML = `
+                    <div class="msg-meta"><strong>${msg.senderName}</strong><span>${msg.time}</span></div>
+                    <div>${msg.text}</div>
+                `;
+                chatBox.appendChild(div);
+            });
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function addDailyTodo() {
+            const input = document.getElementById('daily-todo-input');
+            const text = input.value.trim();
+            if (!text || !currentUser) return;
+            appState.dailyTodos.push({
+                id: Date.now(),
+                ownerRole: currentUser.role,
+                ownerName: currentUser.displayName,
+                text,
+                done: false
+            });
+            input.value = '';
+            saveState();
+        }
+
+        function toggleDailyTodo(id) {
+            appState.dailyTodos = appState.dailyTodos.map(item => {
+                if (item.id === id) {
+                    const nextDone = !item.done;
+                    if (nextDone) addStars(item.ownerRole, 5);
+                    return { ...item, done: nextDone };
+                }
+                return item;
+            });
+            saveState();
+        }
+
+        function deleteDailyTodo(id) {
+            appState.dailyTodos = appState.dailyTodos.filter(item => item.id !== id);
+            saveState();
+        }
+
+        function renderDailyTodos() {
+            const box = document.getElementById('daily-todo-list');
+            box.innerHTML = '';
+            appState.dailyTodos.forEach(item => {
+                const div = document.createElement('div');
+                div.className = `extra-item ${item.done ? 'task-item done' : ''}`;
+                div.innerHTML = `
+                    <div>
+                        <strong>${item.text}</strong>
+                        <div class="extra-sub">أضافه: ${item.ownerName} (+5 نجوم عند الإتمام)</div>
+                    </div>
+                    <div class="task-actions">
+                        <button class="icon-btn" onclick="toggleDailyTodo(${item.id})">✔️</button>
+                        <button class="icon-btn delete-btn" onclick="deleteDailyTodo(${item.id})">🗑️</button>
+                    </div>
+                `;
+                box.appendChild(div);
+            });
+        }
+
+        function formatTime12(time24) {
+            let [h, m] = time24.split(':');
+            h = parseInt(h);
+            const period = h >= 12 ? 'م' : 'ص';
+            h = h % 12 || 12;
+            return `${h}:${m} ${period}`;
+        }
+
+        function addSchedule() {
+            const subject = document.getElementById('subject-select').value;
+            const day = document.getElementById('day-select').value;
+            const startTime = document.getElementById('start-time').value;
+            const endTime = document.getElementById('end-time').value;
+            const topic = document.getElementById('topic-input').value.trim();
+            if (!startTime || !endTime) return;
+
+            appState.schedules.push({
+                id: Date.now(),
+                ownerRole: currentUser.role,
+                subject,
+                day,
+                startTime,
+                endTime,
+                topic: topic || "مذاكرة وحل تدريبات",
+                completed: false
+            });
+            document.getElementById('topic-input').value = '';
+            saveState();
+        }
+
+        function toggleDone(id) {
+            appState.schedules = appState.schedules.map(t => {
+                if (t.id === id) {
+                    const nextCompleted = !t.completed;
+                    if (nextCompleted) addStars(t.ownerRole, 10);
+                    return { ...t, completed: nextCompleted };
+                }
+                return t;
+            });
+            saveState();
+        }
+
+        function deleteTask(id) {
+            appState.schedules = appState.schedules.filter(t => t.id !== id);
+            saveState();
+        }
+
+        function renderSchedules() {
+            const filoList = document.getElementById('filo-list');
+            const mahraList = document.getElementById('mahra-list');
+            filoList.innerHTML = '';
+            mahraList.innerHTML = '';
+
+            let filoTotal = 0, filoDone = 0;
+            let mahraTotal = 0, mahraDone = 0;
+
+            appState.schedules.forEach(task => {
+                const isMine = task.ownerRole === currentUser.role;
+                const card = document.createElement('div');
+                card.className = `task-item ${task.completed ? 'done' : ''}`;
+
+                const actionsHTML = isMine ? `
+                    <div class="task-actions">
+                        <button class="icon-btn" title="بدء المذاكرة" onclick="selectForTimer('${task.subject}')">⏱️</button>
+                        <button class="icon-btn" title="إنجاز (+10 نجوم)" onclick="toggleDone(${task.id})">✔️</button>
+                        <button class="icon-btn delete-btn" title="حذف" onclick="deleteTask(${task.id})">🗑️</button>
+                    </div>
+                ` : `<span style="font-size:0.8rem; color:#94a3b8;">${task.completed ? '✅ منجز' : '⏳ في الجدول'}</span>`;
+
+                card.innerHTML = `
+                    <div class="task-details">
+                        <h4>${task.subject}</h4>
+                        <div class="task-meta">
+                            📅 <strong>${task.day}</strong> | ⏰ ${formatTime12(task.startTime)} - ${formatTime12(task.endTime)}
+                            <br>📝 ${task.topic}
+                        </div>
+                    </div>
+                    ${actionsHTML}
+                `;
+
+                if (task.ownerRole === 'filo') {
+                    filoList.appendChild(card);
+                    filoTotal++;
+                    if (task.completed) filoDone++;
+                } else {
+                    mahraList.appendChild(card);
+                    mahraTotal++;
+                    if (task.completed) mahraDone++;
+                }
+            });
+
+            document.getElementById('filo-count').textContent = `${filoTotal} مهام`;
+            document.getElementById('mahra-count').textContent = `${mahraTotal} مهام`;
+
+            const filoPct = filoTotal ? Math.round((filoDone / filoTotal) * 100) : 0;
+            const mahraPct = mahraTotal ? Math.round((mahraDone / mahraTotal) * 100) : 0;
+
+            document.getElementById('filo-progress-text').textContent = `${filoPct}% (${filoDone}/${filoTotal})`;
+            document.getElementById('filo-progress-bar').style.width = `${filoPct}%`;
+
+            document.getElementById('mahra-progress-text').textContent = `${mahraPct}% (${mahraDone}/${mahraTotal})`;
+            document.getElementById('mahra-progress-bar').style.width = `${mahraPct}%`;
+        }
+
+        function addFormula() {
+            const sub = document.getElementById('formula-subject-input').value.trim();
+            const title = document.getElementById('formula-title-input').value.trim();
+            const content = document.getElementById('formula-content-input').value.trim();
+            if (!title && !content) return;
+            appState.formulas.push({
+                id: Date.now(),
+                by: currentUser.displayName,
+                sub: sub || "عام",
+                title: title || "ملحوظة سريعة",
+                content
+            });
+            document.getElementById('formula-subject-input').value = '';
+            document.getElementById('formula-title-input').value = '';
+            document.getElementById('formula-content-input').value = '';
+            saveState();
+        }
+
+        function renderFormulas() {
+            const box = document.getElementById('formulas-list');
+            box.innerHTML = '';
+            appState.formulas.forEach(f => {
+                const div = document.createElement('div');
+                div.className = 'extra-item';
+                div.innerHTML = `
+                    <div>
+                        <strong>[${f.sub}] ${f.title}</strong>
+                        <div class="extra-sub">${f.content} — بواسطة: ${f.by}</div>
+                    </div>
+                    <button class="icon-btn delete-btn" onclick="deleteFormula(${f.id})">🗑️</button>
+                `;
+                box.appendChild(div);
+            });
+        }
+
+        function deleteFormula(id) {
+            appState.formulas = appState.formulas.filter(f => f.id !== id);
+            saveState();
+        }
+
+        function addMistake() {
+            const sub = document.getElementById('mistake-subject-input').value.trim();
+            const q = document.getElementById('mistake-question-input').value.trim();
+            const reason = document.getElementById('mistake-reason-input').value.trim();
+            if (!q) return;
+            appState.mistakes.push({
+                id: Date.now(),
+                by: currentUser.displayName,
+                sub: sub || "عام",
+                q,
+                reason: reason || "لم يُذكر السبب"
+            });
+            document.getElementById('mistake-subject-input').value = '';
+            document.getElementById('mistake-question-input').value = '';
+            document.getElementById('mistake-reason-input').value = '';
+            saveState();
+        }
+
+        function renderMistakes() {
+            const box = document.getElementById('mistakes-list');
+            box.innerHTML = '';
+            appState.mistakes.forEach(m => {
+                const div = document.createElement('div');
+                div.className = 'extra-item';
+                div.innerHTML = `
+                    <div>
+                        <strong>[${m.sub}] ${m.q}</strong>
+                        <div class="extra-sub">السبب: ${m.reason} — بواسطة: ${m.by}</div>
+                    </div>
+                    <button class="icon-btn delete-btn" onclick="deleteMistake(${m.id})">🗑️</button>
+                `;
+                box.appendChild(div);
+            });
+        }
+
+        function deleteMistake(id) {
+            appState.mistakes = appState.mistakes.filter(m => m.id !== id);
+            saveState();
+        }
+
+        function addChallenge() {
+            const q = document.getElementById('challenge-q-input').value.trim();
+            const a = document.getElementById('challenge-a-input').value.trim();
+            if (!q) return;
+            appState.challenges.push({ id: Date.now(), by: currentUser.displayName, q, a });
+            document.getElementById('challenge-q-input').value = '';
+            document.getElementById('challenge-a-input').value = '';
+            saveState();
+        }
+
+        function renderChallenges() {
+            const box = document.getElementById('challenges-list');
+            box.innerHTML = '';
+            appState.challenges.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'extra-item';
+                div.innerHTML = `
+                    <div>
+                        <strong>❓ ${item.q}</strong>
+                        <div class="extra-sub">من: ${item.by}${item.a ? ` | 💡 ${item.a}` : ''}</div>
+                    </div>
+                    <button class="icon-btn delete-btn" onclick="deleteChallenge(${item.id})">🗑️</button>
+                `;
+                box.appendChild(div);
+            });
+        }
+
+        function deleteChallenge(id) {
+            appState.challenges = appState.challenges.filter(c => c.id !== id);
+            saveState();
+        }
+
+        function addResource() {
+            const title = document.getElementById('resource-title-input').value.trim();
+            const url = document.getElementById('resource-url-input').value.trim();
+            if (!title || !url) return;
+            appState.resources.push({ id: Date.now(), by: currentUser.displayName, title, url });
+            document.getElementById('resource-title-input').value = '';
+            document.getElementById('resource-url-input').value = '';
+            saveState();
+        }
+
+        function renderResources() {
+            const box = document.getElementById('resources-list');
+            box.innerHTML = '';
+            appState.resources.forEach(res => {
+                const div = document.createElement('div');
+                div.className = 'extra-item';
+                div.innerHTML = `
+                    <div>
+                        <strong>📌 ${res.title}</strong>
+                        <a class="extra-link" href="${res.url}" target="_blank" rel="noopener noreferrer">${res.url}</a>
+                        <div class="extra-sub">أضافه: ${res.by}</div>
+                    </div>
+                    <button class="icon-btn delete-btn" onclick="deleteResource(${res.id})">🗑️</button>
+                `;
+                box.appendChild(div);
+            });
+        }
+
+        function deleteResource(id) {
+            appState.resources = appState.resources.filter(r => r.id !== id);
+            saveState();
+        }
+
+        function addCapsuleNote() {
+            const goal = document.getElementById('capsule-goal-input').value.trim();
+            const note = document.getElementById('capsule-note-input').value.trim();
+            if (!goal && !note) return;
+            appState.capsule.push({ id: Date.now(), by: currentUser.displayName, goal, note });
+            document.getElementById('capsule-goal-input').value = '';
+            document.getElementById('capsule-note-input').value = '';
+            saveState();
+        }
+
+        function renderCapsule() {
+            const box = document.getElementById('capsule-list');
+            box.innerHTML = '';
+            appState.capsule.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'extra-item';
+                div.innerHTML = `
+                    <div>
+                        <strong>🎯 ${item.goal || "رسالة ليوم النتيجة"}</strong>
+                        <div class="extra-sub">${item.note || ""} — بقلم: ${item.by}</div>
+                    </div>
+                    <button class="icon-btn delete-btn" onclick="deleteCapsuleNote(${item.id})">🗑️</button>
+                `;
+                box.appendChild(div);
+            });
+        }
+
+        function deleteCapsuleNote(id) {
+            appState.capsule = appState.capsule.filter(c => c.id !== id);
+            saveState();
+        }
+
+        let timerInterval = null;
+        let seconds = 0;
+        let activeSubject = "";
+
+        function playGentleChime() {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) return;
+            const ctx = new AudioContextClass();
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(660, ctx.currentTime);
+            gain.gain.setValueAtTime(0.15, ctx.currentTime);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.6);
+        }
+
+        function selectForTimer(subject) {
+            activeSubject = subject;
+            document.getElementById('current-task-label').textContent = `تذاكر الآن: ${subject}`;
+            resetTimer();
+            startStopwatch();
+            document.querySelector('.tab-btn').click();
+        }
+
+        function updateTimerDisplay() {
+            const hrs = String(Math.floor(seconds / 3600)).padStart(2, '0');
+            const mins = String(Math.floor((seconds % 3600) / 60)).padStart(2, '0');
+            const secs = String(seconds % 60).padStart(2, '0');
+            document.getElementById('timer-display').textContent = `${hrs}:${mins}:${secs}`;
+        }
+
+        function startStopwatch() {
+            if (timerInterval) return;
+            setMyStatus(activeSubject ? `يذاكر الآن: ${activeSubject} 🔥` : "في جلسة مذاكرة الآن 🔥");
+            timerInterval = setInterval(() => {
+                seconds++;
+                updateTimerDisplay();
+            }, 1000);
+        }
+
+        function startCountdownTimer(minutes, labelText, awardStars) {
+            pauseTimer();
+            seconds = minutes * 60;
+            updateTimerDisplay();
+            document.getElementById('current-task-label').textContent = (activeSubject && awardStars)
+                ? `${labelText} — ${activeSubject}`
+                : labelText;
+            setMyStatus(awardStars ? `${labelText} الآن ⏱️` : `في ${labelText} ☕`);
+
+            timerInterval = setInterval(() => {
+                if (seconds > 0) {
+                    seconds--;
+                    updateTimerDisplay();
+                } else {
+                    pauseTimer();
+                    playGentleChime();
+                    triggerLocalStudyNotification("منصة مهرتي وحلمنا", `انتهى: ${labelText}`);
+                    if (awardStars && currentUser) {
+                        addStars(currentUser.role, 10);
+                        saveState();
+                        setMyStatus(`أنهى ${labelText} وحصل على +10 نجوم 🎉`);
+                    } else {
+                        setMyStatus("انتهت الاستراحة وجاهز للعودة للمذاكرة 💪");
+                    }
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            if (currentUser) setMyStatus("في استراحة قصيرة ☕");
+        }
+
+        function resetTimer() {
+            pauseTimer();
+            seconds = 0;
+            updateTimerDisplay();
+        }
+
+        let audioCtx = null;
+        let ambientSource = null;
+
+        function stopAmbientSound() {
+            if (ambientSource) {
+                try { ambientSource.stop(); } catch (e) {}
+                ambientSource = null;
+            }
+        }
+
+        function toggleAmbientSound(mode) {
+            stopAmbientSound();
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) return;
+            if (!audioCtx) audioCtx = new AudioContextClass();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+
+            const bufferSize = audioCtx.sampleRate * 2;
+            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const data = buffer.getChannelData(0);
+
+            let lastOut = 0;
+            for (let i = 0; i < bufferSize; i++) {
+                const white = Math.random() * 2 - 1;
+                if (mode === 'rain') {
+                    data[i] = (lastOut + (0.08 * white)) / 1.08;
+                    lastOut = data[i];
+                    data[i] *= 1.8;
+                } else {
+                    data[i] = (lastOut + (0.02 * white)) / 1.02;
+                    lastOut = data[i];
+                    data[i] *= 2.4;
+                }
+            }
+
+            const noise = audioCtx.createBufferSource();
+            noise.buffer = buffer;
+            noise.loop = true;
+
+            const gain = audioCtx.createGain();
+            gain.gain.value = 0.14;
+
+            noise.connect(gain);
+            gain.connect(audioCtx.destination);
+            noise.start(0);
+            ambientSource = noise;
+        }
+
+        function renderAll() {
+            renderDailyGoals();
+            renderSchedules();
+            refreshPartnerStatusUI();
+            renderMessages();
+            renderDailyTodos();
+            renderFormulas();
+            renderMistakes();
+            renderChallenges();
+            renderResources();
+            renderCapsule();
+            renderSyllabus();
+        }
+
+        window.addEventListener('storage', () => {
+            if (currentUser) {
+                loadLocalState();
+                renderAll();
+            }
+        });
+
+        window.onload = () => {
+            loadLocalState();
+            const savedUserKey = sessionStorage.getItem('loggedUserKey');
+            if (savedUserKey && USERS[savedUserKey]) {
+                currentUser = USERS[savedUserKey];
+                initApp();
+            }
+        };
+    </script>
+</body>
+</html>
