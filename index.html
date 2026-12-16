@@ -156,7 +156,7 @@
         /* --- شريط التبويبات الذكية --- */
         .tabs-nav {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(5, 1fr);
             gap: 10px;
             margin-bottom: 20px;
             background: rgba(15, 23, 42, 0.85);
@@ -165,7 +165,7 @@
             border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        @media (max-width: 768px) {
+        @media (max-width: 900px) {
             .tabs-nav { grid-template-columns: repeat(2, 1fr); }
         }
 
@@ -760,6 +760,7 @@
             <button class="tab-btn" onclick="switchTab('tab-schedules', this)">📅 الجداول والمهام</button>
             <button class="tab-btn" onclick="switchTab('tab-study-tools', this)">🧠 القوانين والأخطاء والروابط</button>
             <button class="tab-btn" onclick="switchTab('tab-progress-goals', this)">📊 المنهج والمجموع والكبسولة</button>
+            <button class="tab-btn" onclick="switchTab('tab-media-ai', this)">🎬 يوتيوب وAI</button>
         </nav>
 
         <!-- ==================== التبويب 1: الرئيسية ==================== -->
@@ -1057,6 +1058,55 @@
                 </div>
                 <div id="capsule-list" class="extras-list"></div>
             </section>
+        </div>
+
+        <!-- ==================== التبويب 5: يوتيوب وGemini وMeta AI ==================== -->
+        <div id="tab-media-ai" class="tab-panel">
+            <section class="add-section" style="border-top: 4px solid #ef4444;">
+                <h2>🎬 يوتيوب داخل المنصة (بحث مباشر من غير رابط أو لصق رابط)</h2>
+                <div class="form-grid" style="grid-template-columns: 2fr auto auto; margin-bottom: 12px;">
+                    <input type="text" id="yt-query-or-url-input" placeholder="اكتب اسم الدرس للبحث في يوتيوب (مثال: شرح التفاضل تالتة ثانوي) أو الصق رابط...">
+                    <button class="btn" style="background:#dc2626; color:#fff;" onclick="searchOrLoadYouTube()">بحث وتشغيل ▶</button>
+                    <button class="small-btn" onclick="openYouTubeSearchTab()">فتح بحث يوتيوب في نافذة ↗</button>
+                </div>
+                <div style="position:relative; width:100%; padding-top:56.25%; background:#090d16; border-radius:14px; overflow:hidden; border:1px solid rgba(255,255,255,0.12);">
+                    <iframe id="yt-player-frame"
+                        src=""
+                        title="YouTube study player"
+                        style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </section>
+
+            <div class="boards-wrapper">
+                <section class="board" style="border-color: #38bdf8;">
+                    <div class="board-header">
+                        <h3>✨ Gemini للمذاكرة والشرح</h3>
+                    </div>
+                    <p class="task-meta" style="margin-bottom:12px;">
+                        افتح Gemini في نافذة سريعة أثناء المذاكرة أو انسخ سؤالاً دراسياً جاهزاً للشرح المبسّط.
+                    </p>
+                    <div class="timer-controls" style="margin-bottom:12px;">
+                        <button class="btn btn-pomo" onclick="openAiToolWindow('https://gemini.google.com/app', 'GeminiAIWindow')">فتح Gemini 🚀</button>
+                        <button class="small-btn" onclick="copyStudyPrompt('اشرح لي هذا الدرس ببساطة مع أمثلة وتمارين من منهج تالتة ثانوي: ')">📋 نسخ موجه شرح</button>
+                    </div>
+                </section>
+
+                <section class="board" style="border-color: #f472b6;">
+                    <div class="board-header">
+                        <h3>🌀 Meta AI للمساعدة السريعة</h3>
+                    </div>
+                    <p class="task-meta" style="margin-bottom:12px;">
+                        افتح Meta AI في نافذة مساعدة أو انسخ سؤالاً لمراجعة القوانين وحل المسائل خطوة بخطوة.
+                    </p>
+                    <div class="timer-controls" style="margin-bottom:12px;">
+                        <button class="btn" style="background:#db2777; color:#fff;" onclick="openAiToolWindow('https://www.meta.ai/', 'MetaAIWindow')">فتح Meta AI ✨</button>
+                        <button class="small-btn" onclick="copyStudyPrompt('لخّص لي أهم النقاط والقوانين والأخطاء الشائعة في هذا الموضوع: ')">📋 نسخ موجه تلخيص</button>
+                    </div>
+                </section>
+            </div>
         </div>
     </div>
 
@@ -1956,6 +2006,62 @@
         function deleteCapsuleNote(id) {
             appState.capsule = appState.capsule.filter(c => c.id !== id);
             saveState();
+        }
+
+        // --- مشغل يوتيوب وGemini وMeta AI ---
+        function extractYouTubeId(url) {
+            if (!url) return null;
+            const patterns = [
+                /(?:youtube\.com\/watch\?v=|youtube\.com\/embed\/|youtu\.be\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{11})/,
+                /[?&]v=([A-Za-z0-9_-]{11})/
+            ];
+            for (const p of patterns) {
+                const match = url.trim().match(p);
+                if (match && match[1]) return match[1];
+            }
+            return null;
+        }
+
+        function searchOrLoadYouTube() {
+            const input = document.getElementById('yt-query-or-url-input');
+            const frame = document.getElementById('yt-player-frame');
+            const val = input.value.trim();
+            if (!val) {
+                alert("اكتب اسم الدرس أو الموضوع اللي عايز تبحث عنه في يوتيوب.");
+                return;
+            }
+
+            const vidId = extractYouTubeId(val);
+            if (vidId) {
+                frame.src = `https://www.youtube.com/embed/${vidId}?rel=0`;
+            } else {
+                const encodedQuery = encodeURIComponent(val);
+                frame.src = `https://www.youtube.com/embed?listType=search&list=${encodedQuery}`;
+            }
+        }
+
+        function openYouTubeSearchTab() {
+            const val = document.getElementById('yt-query-or-url-input').value.trim();
+            const targetUrl = val
+                ? `https://www.youtube.com/results?search_query=${encodeURIComponent(val)}`
+                : "https://www.youtube.com/";
+            window.open(targetUrl, "YouTubeSearchWindow", "noopener,noreferrer,width=1020,height=740");
+        }
+
+        function openAiToolWindow(url, winName) {
+            window.open(url, winName, "noopener,noreferrer,width=1020,height=740");
+        }
+
+        function copyStudyPrompt(text) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    alert("تم نسخ السؤال الدراسي الجاهز، الصقه في الشات الآن ✨");
+                }).catch(() => {
+                    prompt("انسخ السؤال التالي:", text);
+                });
+            } else {
+                prompt("انسخ السؤال التالي:", text);
+            }
         }
 
         let timerInterval = null;
